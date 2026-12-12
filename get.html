@@ -14,7 +14,9 @@
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var to = "index.html";
-  if (ios) to = "https://apps.apple.com/app/id6824636510";
+  // ct: ASC › Campaigns'te paylaşım (tema bağlantısı ayrı) indirmelerini ayırır.
+  var ct = /[?&]tema=/.test(location.search) ? "tema" : "paylasim";
+  if (ios) to = "https://apps.apple.com/app/apple-store/id6824636510?pt=129596978&mt=8&ct=" + ct;
   else if (/Android/.test(ua) && ANDROID_LIVE) to = "https://play.google.com/store/apps/details?id=com.alperbagli.stillpiece";
   location.replace(to);
 })();
@@ -22,7 +24,7 @@
 </head>
 <body>
 <main>
-<p><a href="https://apps.apple.com/app/id6824636510">App Store</a> · <a href="index.html">Stillpiece</a></p>
+<p><a href="https://apps.apple.com/app/apple-store/id6824636510?pt=129596978&amp;mt=8&amp;ct=paylasim">App Store</a> · <a href="index.html">Stillpiece</a></p>
 </main>
 </body>
 </html>
